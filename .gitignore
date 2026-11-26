@@ -3,3 +3,4 @@ data/raw/
 __pycache__/
 .claude/settings.local.json
 *.pyc
+.vercel
