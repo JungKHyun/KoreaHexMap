@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국문명</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f8f0d8'/%3E%3Cpath d='M32 10a22 22 0 0 1 0 44a11 11 0 0 1 0-22a11 11 0 0 0 0-22z' fill='%23cd2e3a'/%3E%3Cpath d='M32 54a22 22 0 0 1 0-44a11 11 0 0 1 0 22a11 11 0 0 0 0 22z' fill='%230047a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<canvas id="map"></canvas>
+<div id="loading"><div class="emblem"></div><div id="loadmsg">국토를 측량하는 중…</div></div>
+
+<header id="topbar">
+  <div class="brand" title="한국문명 — 실제 데이터로 만든 대한민국 문명 지도">☯ <b>대한민국</b></div>
+  <div id="yields"></div>
+  <div class="spacer"></div>
+  <input id="search" placeholder="도시·시군구 검색" autocomplete="off">
+  <div id="searchres"></div>
+  <button class="tb" id="btnAdvisors" title="자문관: 지도 뒤의 데이터 살펴보기">👑 자문관</button>
+  <button class="tb" id="btnExplorer" title="탐색기: 모든 지표를 표와 산점도로">🧭 탐색기</button>
+  <button class="tb" id="btnAlmanac" title="연감: 모든 숫자의 의미와 출처">📜 연감</button>
+  <button class="tb" id="btnHelp" title="도움말">?</button>
+</header>
+
+<div id="hexinfo" class="panel hidden"></div>
+<div id="tooltip" class="hidden"></div>
+
+<div id="legend" class="panel hidden"></div>
+
+<footer id="bottombar">
+  <div class="group">
+    <button class="tg on" data-toggle="resources" title="자원 표시 (R)">💎 자원</button>
+    <button class="tg" data-toggle="yields" title="타일 산출량 배지 (Y): 초록 식량·주황 생산·노랑 금·파랑 과학·보라 문화·흰색 신앙">🌾 산출</button>
+    <button class="tg on" data-toggle="roads" title="고속도로·철도">🛣️ 도로</button>
+    <button class="tg on" data-toggle="borders" title="도시·시도 경계">🗺️ 경계</button>
+    <button class="tg on" data-toggle="names" title="도시 이름">🏙️ 도시</button>
+  </div>
+  <div class="group" id="lensbar">
+    <button class="lens on" data-lens="terrain">지형</button>
+    <button class="lens" data-lens="density">인구</button>
+    <button class="lens" data-lens="wage">소득</button>
+    <button class="lens" data-lens="degree">학력</button>
+    <button class="lens" id="lensMore">렌즈 ▾</button>
+  </div>
+</footer>
+<div id="lensmenu" class="panel hidden"></div>
+<canvas id="minimap" width="200" height="250"></canvas>
+
+<div id="modal" class="hidden"><div id="modalbox"><button id="modalclose">✕</button><div id="modalbody"></div></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/city.js"></script>
+<script src="js/advisors.js"></script>
+<script src="js/explorer.js"></script>
+<script src="js/main.js"></script>
